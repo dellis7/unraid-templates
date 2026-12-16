@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>dellis7 maintains Unraid Docker templates for game servers, starting with Myth of Grit for Minecraft. Report installation form or template issues in the unraid-templates GitHub repository.</Profile>
+  <Icon>https://github.com/dellis7.png?size=256</Icon>
+  <WebPage>https://github.com/dellis7/unraid-templates</WebPage>
+</CommunityApplications>

@@ -1,0 +1,4 @@
+# Unraid saves credentials inside local exports.
+/my-*.xml
+/templates/my-*.xml
+.env

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>MythOfGrit-Server</Name>
+  <Repository>dellis7/docker-mythofgrit:latest</Repository>
+  <Registry>https://hub.docker.com/r/dellis7/docker-mythofgrit</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://media.forgecdn.net/avatars/thumbnails/1895/816/256/256/639185235409479380.png</Icon>
+  <Overview>Run a Myth of Grit Minecraft 1.21.1 server with NeoForge and Java 21. The container downloads the server pack from CurseForge on first start and checks for updates on restart. Beta releases are included by default. Back up your world before upgrading.</Overview>
+  <Support>https://github.com/dellis7/unraid-templates/issues</Support>
+  <TemplateURL>https://raw.githubusercontent.com/dellis7/unraid-templates/main/templates/mythofgrit.xml</TemplateURL>
+  <Project>https://github.com/dellis7/docker-mythofgrit</Project>
+  <ReadMe>https://github.com/dellis7/unraid-templates#myth-of-grit</ReadMe>
+  <Description>Use a new appdata folder and enter your own CurseForge API key. Set Accept EULA to true only if you agree to the Minecraft EULA. Select stable before the first start for release packs only. Players need the matching client modpack. The default Java heap limit is 8 GiB. Allow extra memory for Java and Unraid. The container runs as UID 99 and GID 100.</Description>
+  <Category>GameServers:</Category>
+  <ExtraSearchTerms>Myth of Grit MoG Minecraft NeoForge CurseForge</ExtraSearchTerms>
+  <Requires>CurseForge API key, Minecraft EULA acceptance and a dedicated writable data directory.</Requires>
+  <ExtraParams>--stop-timeout=120</ExtraParams>
+  <Config Name="Minecraft Port" Target="25565" Default="25565" Mode="tcp" Description="Use a different host port if 25565 is taken." Type="Port" Display="always" Required="true" Mask="false">25565</Config>
+  <Config Name="Server Data" Target="/data" Default="/mnt/user/appdata/mythofgrit" Mode="rw" Description="Use a separate folder for this server. Never share it with another modpack." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mythofgrit</Config>
+  <Config Name="CurseForge API Key" Target="CURSEFORGE_API_KEY" Default="" Description="Enter your key from https://console.curseforge.com." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Accept EULA" Target="EULA" Default="false" Description="Set to true only if you accept https://aka.ms/MinecraftEULA." Type="Variable" Display="always" Required="true" Mask="false">false</Config>
+  <Config Name="JVM Options" Target="JVM_OPTS" Default="-Xms2500m -Xmx8192m" Description="Java heap settings. Allow additional memory for the system and Java overhead." Type="Variable" Display="always" Required="false" Mask="false">-Xms2500m -Xmx8192m</Config>
+  <Config Name="MOTD" Target="MOTD" Default="Myth of Grit Powered by Docker" Description="Message in the Minecraft server list." Type="Variable" Display="always" Required="false" Mask="false">Myth of Grit Powered by Docker</Config>
+  <Config Name="Max Players" Target="MAX_PLAYERS" Default="5" Description="Maximum concurrent players." Type="Variable" Display="always" Required="false" Mask="false">5</Config>
+  <Config Name="Online Mode" Target="ONLINE_MODE" Default="true" Description="Authenticate Minecraft accounts." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Allow Flight" Target="ALLOW_FLIGHT" Default="true" Description="Allow players to fly." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Enable Whitelist" Target="ENABLE_WHITELIST" Default="false" Description="Restrict access to whitelisted players." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Whitelist Users" Target="WHITELIST_USERS" Default="" Description="Comma-separated Minecraft names to add to the whitelist." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Operators" Target="OP_USERS" Default="" Description="Comma-separated Minecraft names to grant level 4 operator access." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Update Channel" Target="MOG_CHANNEL" Default="beta|stable" Description="Beta includes releases and betas. Stable selects releases only. Downgrades are blocked." Type="Variable" Display="always" Required="true" Mask="false">beta</Config>
+  <Config Name="Automatic Updates" Target="AUTO_UPDATE" Default="true|false" Description="Check for pack updates on startup. False reuses a complete installation." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="NeoForge Version" Target="NEOFORGE_VERSION" Default="" Description="Leave blank to follow the pack's loader version." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
