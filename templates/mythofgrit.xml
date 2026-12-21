@@ -6,7 +6,7 @@
   <Network>bridge</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
-  <Icon>https://media.forgecdn.net/avatars/thumbnails/1895/816/256/256/639185235409479380.png</Icon>
+  <Icon>https://raw.githubusercontent.com/dellis7/unraid-templates/main/images/mythofgrit-icon.png</Icon>
   <Overview>Run a Myth of Grit Minecraft 1.21.1 server with NeoForge and Java 21. The container downloads the server pack from CurseForge on first start and checks for updates on restart. Beta releases are included by default. Back up your world before upgrading.</Overview>
   <Support>https://github.com/dellis7/unraid-templates/issues</Support>
   <TemplateURL>https://raw.githubusercontent.com/dellis7/unraid-templates/main/templates/mythofgrit.xml</TemplateURL>
